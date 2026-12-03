@@ -1,0 +1,35 @@
+import 'package:flutter/widgets.dart';
+
+import '../../domain/home_summary.dart';
+import 'home_header.dart';
+import 'last_run_section.dart';
+import 'monthly_goal_card.dart';
+import 'weekly_progress_card.dart';
+import 'weekly_stats_section.dart';
+
+class HomeContent extends StatelessWidget {
+  const HomeContent({super.key, required this.summary});
+
+  final HomeSummary summary;
+
+  @override
+  Widget build(BuildContext context) {
+    final lastRun = summary.lastRun;
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(20, 4, 20, 26),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 20,
+        children: [
+          HomeHeader(runnerName: summary.runnerName, today: summary.today),
+          WeeklyProgressCard(week: summary.week, today: summary.today),
+          WeeklyStatsSection(week: summary.week),
+          MonthlyGoalCard(goal: summary.monthlyGoal, month: summary.today),
+          if (lastRun != null)
+            LastRunSection(run: lastRun, today: summary.today),
+        ],
+      ),
+    );
+  }
+}
