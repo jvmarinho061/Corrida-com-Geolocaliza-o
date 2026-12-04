@@ -1,11 +1,10 @@
 import 'package:flutter/widgets.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/formatters/date_formatter.dart';
 import '../../../../core/formatters/run_formatter.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
-import '../../../../core/widgets/app_card.dart';
+import '../../../../core/widgets/track_card.dart';
 import '../../domain/weekly_progress.dart';
 import 'weekly_distance_chart.dart';
 
@@ -21,40 +20,23 @@ class WeeklyProgressCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AppCard(
-      radius: 22,
-      color: AppColors.surfaceHighlight,
-      borderColor: AppColors.surfaceHighlightBorder,
-      child: Stack(
+    return TrackCard(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 10,
         children: [
-          Positioned(
-            top: -6.5,
-            right: -25,
-            child: SvgPicture.asset(
-              'assets/icons/track_lines.svg',
-              excludeFromSemantics: true,
-            ),
+          _Title(week: week),
+          _Distance(week: week),
+          WeeklyDistanceChart(
+            dailyDistancesKm: week.dailyDistancesKm,
+            highlightedWeekday: today.weekday,
           ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: 10,
-              children: [
-                _Title(week: week),
-                _Distance(week: week),
-                WeeklyDistanceChart(
-                  dailyDistancesKm: week.dailyDistancesKm,
-                  highlightedWeekday: today.weekday,
-                ),
-                const SizedBox(
-                  height: 1,
-                  child: ColoredBox(color: AppColors.surfaceHighlightDivider),
-                ),
-                _Summary(week: week),
-              ],
-            ),
+          const SizedBox(
+            height: 1,
+            child: ColoredBox(color: AppColors.surfaceHighlightDivider),
           ),
+          _Summary(week: week),
         ],
       ),
     );

@@ -2,6 +2,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:project/app.dart';
+import 'package:project/features/auth/auth_providers.dart';
+import 'package:project/features/auth/domain/auth_user.dart';
 import 'package:project/features/home/data/in_memory_home_repository.dart';
 import 'package:project/features/home/domain/distance_goal.dart';
 import 'package:project/features/home/domain/home_repository.dart';
@@ -32,7 +34,12 @@ void main() {
 
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [homeRepositoryProvider.overrideWithValue(repository)],
+        overrides: [
+          homeRepositoryProvider.overrideWithValue(repository),
+          authSessionProvider.overrideWithValue(
+            const AsyncData(AuthUser(id: 'marina')),
+          ),
+        ],
         child: const PaceApp(),
       ),
     );

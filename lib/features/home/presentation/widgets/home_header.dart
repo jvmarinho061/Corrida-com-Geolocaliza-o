@@ -4,6 +4,7 @@ import '../../../../core/formatters/date_formatter.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/widgets/app_icon.dart';
+import '../../../../core/widgets/pace_wordmark.dart';
 
 class HomeHeader extends StatelessWidget {
   const HomeHeader({super.key, required this.runnerName, required this.today});
@@ -18,9 +19,7 @@ class HomeHeader extends StatelessWidget {
       children: [
         Row(
           children: [
-            const AppIcon(AppIcons.paceSymbol),
-            const SizedBox(width: 6),
-            const Expanded(child: Text('PACE', style: AppTextStyles.brand)),
+            const Expanded(child: PaceWordmark()),
             Text(DateFormatter.shortDate(today), style: AppTextStyles.date),
           ],
         ),
