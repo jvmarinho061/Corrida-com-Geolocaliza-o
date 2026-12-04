@@ -1,18 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'app_router.dart';
 import 'core/theme/app_theme.dart';
-import 'features/home/presentation/home_page.dart';
 
-class PaceApp extends StatelessWidget {
+class PaceApp extends ConsumerWidget {
   const PaceApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
+  Widget build(BuildContext context, WidgetRef ref) {
+    return MaterialApp.router(
       title: 'Pace',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.dark,
-      home: const HomePage(),
+      routerConfig: ref.watch(appRouterProvider),
     );
   }
 }

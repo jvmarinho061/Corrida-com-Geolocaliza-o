@@ -122,4 +122,40 @@ abstract final class AppTextStyles {
     letterSpacing: 0.45,
     color: AppColors.textSecondary,
   );
+
+  static const input = TextStyle(
+    fontSize: 14,
+    height: 20 / 14,
+    fontWeight: FontWeight.w400,
+    letterSpacing: 0,
+    color: AppColors.textPrimary,
+  );
+  static const inputError = TextStyle(
+    fontSize: 13,
+    height: 18 / 13,
+    fontWeight: FontWeight.w400,
+    letterSpacing: 0,
+    color: AppColors.error,
+  );
+  static const link = TextStyle(
+    fontSize: 13,
+    height: 20 / 13,
+    fontWeight: FontWeight.w600,
+    letterSpacing: 0,
+    color: AppColors.accent,
+  );
+  static const buttonLarge = TextStyle(
+    fontSize: 15,
+    height: 20 / 15,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 0,
+    color: AppColors.onAccent,
+  );
+  static const googleButton = TextStyle(
+    fontSize: 14,
+    height: 20 / 14,
+    fontWeight: FontWeight.w500,
+    letterSpacing: 0,
+    color: AppColors.onGoogleSurface,
+  );
 }

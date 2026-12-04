@@ -11,7 +11,9 @@ enum AppIcons {
   chevronRight('chevron_right', Size.square(15), Offset(5.72, 3.22)),
   home('nav_home', Size.square(19), Offset(2.26, 2.1)),
   activity('nav_activity', Size.square(19), Offset(2.49, 2.89)),
-  profile('nav_profile', Size.square(19), Offset(3.29, 3.13));
+  profile('nav_profile', Size.square(19), Offset(3.29, 3.13)),
+  eye('eye', Size.square(20)),
+  google('google', Size.square(18));
 
   const AppIcons(this._name, this.size, [this.offset = Offset.zero]);
 

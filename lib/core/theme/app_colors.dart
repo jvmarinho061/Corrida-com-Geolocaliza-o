@@ -25,4 +25,10 @@ abstract final class AppColors {
   static const chartTrack = Color(0xFF263229);
   static const chartBar = Color(0xFF8BB56E);
   static const chartBarEmpty = Color(0xFF435346);
+
+  static const error = Color(0xFFFFB4AB);
+
+  static const googleSurface = Color(0xFF131314);
+  static const googleBorder = Color(0xFF8E918F);
+  static const onGoogleSurface = Color(0xFFE3E3E3);
 }
