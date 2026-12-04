@@ -1,17 +1,141 @@
-# project
+# Pace
 
-A new Flutter project.
+A dark-themed running tracker built with Flutter — weekly progress, pace and
+distance goals in a single dashboard.
 
-## Getting Started
+![Dart](https://img.shields.io/badge/Dart-3.13%2B-0175C2?logo=dart&logoColor=white)
+![Flutter](https://img.shields.io/badge/Flutter-Material-02569B?logo=flutter&logoColor=white)
+![Riverpod](https://img.shields.io/badge/Riverpod-3-2E7D6B)
+![go_router](https://img.shields.io/badge/go__router-17-4A6FA5)
 
-This project is a starting point for a Flutter application.
+## Overview
 
-A few resources to get you started if this is your first Flutter project:
+Pace is a Flutter app for runners who want a clear view of their training. It
+brings a weekly progress dashboard, a daily distance chart, average pace and
+time stats, and a monthly distance goal into one dark, mobile-first interface.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+The app follows a feature-first architecture, uses Riverpod 3 for state
+management and go_router for navigation. The UI is currently in Brazilian
+Portuguese.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+> **Status:** early-stage project. The login flow and dashboard are implemented
+> on top of in-memory repositories; GPS tracking, Firebase integration and the
+> remaining tabs are on the roadmap.
+
+## Screenshots
+
+<!-- lembrar de por tanto no ios quanto no android. -->
+
+| Login | Home |
+| --- | --- |
+| _coming soon_ | _coming soon_ |
+
+## Features
+
+### Authentication
+
+- Email/password sign-in with inline validation
+- Google sign-in entry point
+- Password reset flow
+- Session-based redirect between login and home
+
+### Dashboard
+
+- Personalized greeting with the current date
+- Weekly distance vs. target with a daily bar chart
+- Weekly summary with run count and percentage of the goal
+- Average pace and total running time
+- Monthly distance goal with progress bar
+- Last run card with distance, duration and date
+
+### Design & quality
+
+- Custom dark theme with a green accent palette
+- Inter typeface and a cropped SVG icon set
+- Layout tested down to 320×568 at 1.35× text scale
+- Unit and widget tests run with the real font loaded
+
+## Tech stack
+
+| Layer | Choice |
+| --- | --- |
+| Framework | Flutter (Material) |
+| Language | Dart 3.13+ |
+| State management | Riverpod 3 |
+| Navigation | go_router 17 |
+| Icons | flutter_svg |
+| Typography | Inter |
+
+## Getting started
+
+### Requirements
+
+- Flutter SDK with Dart 3.13+
+- A device, emulator or Chrome
+
+### Run locally
+
+```sh
+git clone https://github.com/jvmarinho061/Corrida-com-Geolocaliza-o.git
+cd Corrida-com-Geolocaliza-o
+flutter pub get
+flutter run
+```
+
+No credentials are needed: the in-memory auth data source accepts any email and
+password.
+
+### Checks
+
+```sh
+flutter analyze
+flutter test
+```
+
+## Project structure
+
+```text
+lib/
+├── app.dart
+├── app_router.dart
+├── main.dart
+├── core/
+│   ├── formatters/      # date and run formatting
+│   ├── theme/           # colors, text styles and theme
+│   └── widgets/         # shared widgets
+└── features/
+    ├── auth/
+    │   ├── data/
+    │   ├── domain/
+    │   ├── presentation/
+    │   └── auth_providers.dart
+    └── home/
+        ├── data/
+        ├── domain/
+        ├── presentation/
+        └── home_providers.dart
+```
+
+## Architecture
+
+- **Feature-first:** each feature owns its `domain`, `data` and `presentation`
+  layers; shared code lives in `lib/core`.
+- **Domain computes:** totals, pace and goal progress are derived in the domain
+  layer (see `WeeklyProgress`), never in widgets.
+- **Providers pick implementations:** only `<feature>_providers.dart` decides
+  which repository to use, so tests can override them.
+- **Auth routing:** `redirectForSession` is the single place that decides
+  between login and home, based on `authSessionProvider`.
+
+## Roadmap
+
+- [x] Design system and dark theme
+- [x] Login screen with validation
+- [x] Home dashboard with weekly progress, stats and goals
+- [x] Riverpod state management and auth redirect
+- [x] Unit and widget tests
+- [ ] Firebase Authentication
+- [ ] GPS run tracking
+- [ ] Activity, Goals and Profile tabs
+- [ ] Data persistence and backend
+- [ ] English localization
